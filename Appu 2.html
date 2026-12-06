@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" 
+    content="width=device-width, initial-scale=1.0">
+  <title>Samannuay</title>
+  <style>
+  html { scroll-behavior:smooth; }
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Georgia,serif;
+ background:linear-gradient(135deg,#09000f,#29051f,#08000d);
+ color:white;text-align:center;min-height:100vh;
+ overflow-x:hidden
+}
+button,input,textarea{font:inherit}
+button{
+ background:linear-gradient(90deg,#ff2878,#ff70bd);
+ border:0;border-radius:30px;padding:13px 24px;
+ color:white;cursor:pointer;margin:8px;
+ box-shadow:0 0 20px #ff287866
+}
+input,textarea{
+ padding:13px;border:1px solid #ff70bd;
+ border-radius:12px;background:#180817;color:white;
+ width:85%;max-width:340px;margin:10px
+}
+h1{color:#ff8bc8;text-shadow:0 0 20px #ff2388}
+section{padding:45px 18px;max-width:760px;margin:auto}
+.page{display:none;min-height:100vh}
+#login{display:flex;align-items:center;justify-content:center}
+.glow{animation:pulse 1.8s infinite}
+@keyframes pulse{
+ 50%{text-shadow:0 0 35px #ff299c,0 0 60px #ff299c}
+}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:floatUp 6s linear forwards;z-index:0
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.content{position:relative;z-index:1}
+.card{
+ background:#ffffff0d;border:1px solid #ff70bd66;
+ padding:22px;border-radius:20px;margin:18px 0;
+ box-shadow:0 0 20px #ff299c16
+}
+.photos{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px
+}
+.photos img{
+ width:100%;height:190px;object-fit:cover;
+ border-radius:12px;border:2px solid #ff70bd
+}
+.letter{
+ background:#fff0f5;color:#5b173b;padding:25px;
+ border-radius:8px;line-height:1.9;text-align:left;
+ white-space:pre-line
+}
+.small{color:#e7bfd7;font-size:14px}
+</style>
+</head>
+  <body>
+    <!-- PASSWORD SCREEN -->
+ <div id="login" class="page" style="display:flex">
+ <div class="content">
+  <div style="font-size:60px">🔐💗</div>
+  <h1>Something Special Awaits...</h1>
+  <p>Only one special person knows the key 💌</p>
+  <input id="password" type="password"
+   placeholder="Enter our anniversary(DD-MM-YYYY)">
+  <br>
+  <button onclick="unlock()">Unlock My Surprise ✨</button>
+  <p id="error"></p>
+  <p class="small">Made with love, just for you ❤️</p>
+ </div>
+</div>
+   <!-- HOME SCREEN --> 
+    <div id="home" class="page">
+ <div class="content">
+  <section style="padding-top:18vh">
+   <div style="font-size:65px" class="glow">💖</div>
+   <h1 class="glow" style="font-size:clamp(32px,8vw,55px)">
+    Happy Birthday,<br>My Love!
+   </h1>
+   <p id="typing" style="font-size:18px;min-height:55px"></p>
+   <button onclick="showPage('memories')">Our Memories 📸</button>
+   <button onclick="showPage('surprise1')">A Special Surprise 🎁</button>
+    <button onclick="showPage('surprise2')">A Special Video 📷</button>
+   <p class="small">A little website for someone very special.</p>
+  </section>
+ </div>
+</div>
+    <!-- MEMORIES SCREEN -->
+<div id="memories" class="page">
+ <div class="content">
+  <section>
+   <h1>Our Memories 📸</h1>
+   <p>Every little moment has a place in my heart.</p>
+   <div class="photos">
+    <div><img src="we.jpg" alt="Memory 1">
+     <p>Our first picture together💗</p></div>
+    <div><img src="Us.JPG" alt="Memory 2">
+     <p>Our first onam✨</p></div>
+    <div><img src="🫣🫣.jpg" alt="Memory 3">
+     <p>A little piece of happiness 🌷</p></div>
+    <div><img src="mine.jpg" alt="Memory 4">
+     <p>Forever a special memory 💌</p></div>
+   </div>
+   <div class="card">
+    <h2>A Message For You 💕</h2>
+    <p>
+      My dear husband , this is your second birthday since our relationship began.
+      I hadn't thought of an idea like this for your previous birthday.
+    </p>
+   </div>
+   <button onclick="showPage('home')">Back Home</button>
+   <button onclick="showPage('surprise1')">Next Surprise 🎁</button>
+  </section>
+ </div>
+</div>
+    <!-- SURPRISE SCREEN -->
+<div id="surprise1" class="page">
+ <div class="content">
+  <section style="padding-top:12vh">
+   <div style="font-size:65px">🎁💌</div>
+   <h1>Your Little Surprise  </h1>
+   <p>There's one more thing I want to tell you...</p>
+   <button onclick="showPage('wish')">Click This ✨</button>
+   <br><button onclick="showPage('home')"> Back Home</button>
+  </section>
+ </div>
+</div>
+
+<!-- WISH SCREEN -->
+<div id="wish" class="page">
+ <div class="content">
+  <section>
+    <div class="letter">
+     <h2>Happy Birthday, My Love ❤️</h2>
+     To someone truly special,
+
+     Today is your day, and I hope it brings you
+     happiness, peace, laughter, and beautiful memories.
+
+     I may not always find the perfect words to express everything I feel, but I want you to know that your happiness matters to me.
+      
+      I know that sometimes I have hurt you deeply. But I didn't do it on purpose; it just happened that way at times.
+      Your happiness is what matters most to me. That is why I put in the extra effort to create this website.
+
+     Thank you for being someone who makes life feel a little more beautiful. I hope every dream you carry in your heart finds its way towards you.
+
+     May this new chapter bring you wonderful surprises,genuine smiles, and countless reasons to be happy.
+
+     Keep shining, keep smiling, and always believe in the beautiful person you are.
+
+     Happiest Birthday, my dear kettiyone! 💖
+
+     With lots of love,
+     Your wifeyyy🫣💌
+    </div>
+    <p id="wishThanks"></p>
+    <button onclick="showPage('surprise2')"> Next Surprise 🎁</button>
+       <br><button onclick="showPage('home')"> Back Home</button>
+  </section>
+ </div>
+</div>
+
+<!-- SPECIAL VIDEO SCREEN -->
+<div id="surprise2" class="page">
+  <div class="content">
+    <section>
+      <h1>Our Beautiful Moments 🎁💗</h1>
+
+      <style>
+    video.centered-video {
+        display: block;       /* Changes video from inline to a block element */
+        margin-left: auto;    /* Pushes equal spacing on the left side */
+        margin-right: auto;   /* Pushes equal spacing on the right side */
+        
+        max-width: 100%;
+        border: 3px solid var(--ink);
+        border-radius: 8px;
+    }
+</style>
+
+<!-- Add the class directly to your video element -->
+<video class="centered-video" width="640" height="360" controls poster="thumbnail.jpg">
+    <source src="Our Video.mp4" type="video/mp4">
+</video>
+
+
+      <button onclick="showPage('home')">
+        Back Home
+      </button>
+    </section>
+  </div>
+</div>
+
+  <script>
+// EDIT THIS TO MATCH THE EXACT BIRTHDAY PASSWORD
+const PASSWORD = "25-09-2025";
+
+function unlock(){
+ const entered=document.getElementById("password").value.trim();
+ if(entered===PASSWORD){
+  document.getElementById("login").style.display="none";
+  showPage("home");
+  
+  typeMessage();
+ }else{
+  document.getElementById("error").textContent=
+   "Oops! Try the anniversary date again 💗";
+ }
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.style.display="none";
+ });
+ document.getElementById(id).style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function typeMessage(){
+ const message="You make my world a more beautiful... 💖";
+ const target=document.getElementById("typing");
+ target.textContent="";
+ let i=0;
+ const timer=setInterval(()=>{
+  target.textContent+=message[i++];
+  if(i>=message.length)clearInterval(timer);
+ },65);
+}
+
+
+// Floating hearts
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["💗","💕","💖","✨"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(16+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},650);
+</script>
+</body>
+</html>
